@@ -1,6 +1,7 @@
-# 🅿️ Car Park Space Counter
+# 🅿️ Car Park Space Counter: see free parking spots live from a camera
 
 <p>
+  <img src="https://github.com/yagmurtncr/Car-Park-Project/actions/workflows/demo.yml/badge.svg" alt="Demo" />
   <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white" />
   <img src="https://img.shields.io/badge/cvzone-CV%20utils-00A98F" />
@@ -10,6 +11,28 @@
 A real-time **parking space counter** built with OpenCV. It processes a car-park video,
 classifies each marked space as **free** or **occupied**, and overlays a live count of
 available spots — a classic computer-vision pipeline with no machine-learning model required.
+
+**English** · [Türkçe](README.tr.md)
+
+## What is this?
+
+Circling a car park looking for a spot wastes time. This project watches a single overhead camera and tells you, frame by frame, how many of the 69 marked spaces are free. It needs no training data and no GPU: plain image processing is enough, so it runs in real time on an ordinary laptop.
+
+- **Live count on the video:** every space gets a green (free) or red (taken) box, and the total is shown on top.
+- **Set up in a minute:** click on a still image to mark the spaces once; they are saved and reused.
+- **Light and fast:** OpenCV only, no model to download.
+
+![How the camera counts free spaces](docs/images/how_it_works_en.svg)
+
+## 👀 See it in action
+
+These images are produced by [`scripts/make_demo.py`](scripts/make_demo.py), which runs the same pipeline as `main.py` on the included video. A GitHub Action re-creates them whenever the code changes.
+
+![Live demo: green boxes are free spaces, red boxes are taken](docs/images/demo.gif)
+
+![Free spaces over the video](docs/images/free_spaces_en.png)
+
+Across the 28-second clip the counter tracks between 12 and 15 free spaces out of 69, and the number goes up as cars leave.
 
 ---
 
@@ -31,6 +54,9 @@ Parking-space coordinates are defined once with the interactive picker and store
 
 ### Pipeline
 
+<details>
+<summary>Detailed pipeline</summary>
+
 ```mermaid
 flowchart LR
     VID["🎥 carPark.mp4 frame"] --> GRAY["Grayscale + Gaussian blur"]
@@ -45,6 +71,8 @@ flowchart LR
     BUSY --> OUT
 ```
 
+</details>
+
 ---
 
 ## 📁 Project Structure
@@ -56,6 +84,8 @@ CarParkProject/
 ├── CarParkPos              # Saved parking-space coordinates (pickle)
 ├── carPark.mp4             # Source car-park video
 └── carParkImg.png          # Reference frame used by the space picker
+scripts/
+└── make_demo.py            # Re-creates the GIF, still image and chart in docs/images
 ```
 
 ---
